@@ -111,22 +111,6 @@ async function pageCycles() {
           ${cycles.map(UI.cycleCard).join("")}
         </div>
       </div>
-
-      <aside class="card card-pad">
-        <h3 class="card-title">Правовые рамки</h3>
-        <div class="muted small">
-          • Пользователь не владеет растением и не получает продукцию.<br/>
-          • Проект не гарантирует доход.<br/>
-          • Выплаты возможны только после фактической продажи (B2B).<br/>
-          • Это не маркетплейс cannabis и не медицинский продукт.
-        </div>
-
-        <div class="hr"></div>
-
-        <h3 class="card-title">Быстрые действия</h3>
-        <button class="btn btn-primary" id="openHow" style="width:100%">Как это работает</button>
-        <button class="btn btn-outline" id="openRisks" style="width:100%;margin-top:10px">Риски</button>
-      </aside>
     </div>
   `;
 
@@ -272,11 +256,6 @@ async function pageCycle(id) {
               <a class="btn btn-outline" href="#/cycles">Назад к циклам</a>
               ${me?.role === "admin" ? `<a class="btn btn-outline" href="#/admin">Админка</a>` : ""}
             </div>
-
-            <div class="note" style="margin-top:14px">
-              <strong>Дисклеймер:</strong> пользователь не владеет растениями и не получает продукцию. Доходность не гарантируется.
-              Выплаты возможны только после фактической продажи (B2B).
-            </div>
           </div>
         </div>
 
@@ -299,19 +278,14 @@ async function pageCycle(id) {
         </div>
       </div>
 
-      <aside class="card card-pad">
-        <h3 class="card-title">Потенциальная выплата</h3>
-        <div class="muted small">
-          Выплата становится доступной только после подтверждения <b>sold</b> (фактическая B2B-продажа).
-          Сейчас: <b>${UI.escapeHtml(c.status)}</b>.
-        </div>
-        <div class="hr"></div>
-        <div class="badge ${canRequestPayout ? "badge-yellow" : "badge-soft"}">
-          ${canRequestPayout ? "Возможна подача на выплату" : "Пока недоступно"}
-        </div>
-        <div class="hr"></div>
-        <a class="btn btn-outline" href="#/dashboard" style="width:100%">Открыть кабинет</a>
-      </aside>
+<aside class="card card-pad">
+  <h3 class="card-title">Статус цикла</h3>
+  <div class="badge badge-soft">Текущий статус: ${UI.escapeHtml(c.status)}</div>
+  <div class="hr"></div>
+  <a class="btn btn-outline" href="#/dashboard" style="width:100%">Открыть кабинет</a>
+  <a class="btn btn-outline" href="#/legal" style="width:100%;margin-top:10px">Правовая информация</a>
+</aside>
+
     </div>
   `;
 
@@ -446,10 +420,6 @@ async function pageSignUp() {
           <input id="pass" class="input" type="password" placeholder="••••••••" />
         </div>
 
-        <div class="note" style="margin-top:14px">
-          <strong>Важно:</strong> это не обещание доходности. Выплаты возможны только после подтверждённой продажи (B2B).
-        </div>
-
         <div class="actions" style="margin-top:14px">
           <button class="btn btn-primary" id="signUp">Создать</button>
           <a class="btn btn-outline" href="#/login">Уже есть аккаунт</a>
@@ -519,7 +489,6 @@ async function pageDashboard() {
       <div class="card"><div class="card-pad">
         <div class="muted small">Сумма участия (EUR)</div>
         <div class="big">${UI.moneyEUR(total)}</div>
-        <div class="muted small">Это не обещание результата</div>
       </div></div>
       <div class="card"><div class="card-pad">
         <div class="muted small">KYC статус</div>
@@ -572,8 +541,9 @@ async function pageDashboard() {
             </tbody>
           </table>
           <div class="muted small" style="margin-top:10px">
-            Доступность выплаты определяется статусом цикла и фактом продажи. Доходность не гарантируется.
+            Доступность выплаты определяется статусом цикла.
           </div>
+
         ` : `
           <div class="muted">Пока нет участий. Перейдите в каталог и выберите цикл.</div>
         `}
@@ -590,12 +560,6 @@ async function pageDashboard() {
         </div>
 
         <div class="hr"></div>
-
-        <h3 class="card-title">Напоминание</h3>
-        <div class="note">
-          <strong>Важно:</strong> пользователь не владеет растениями и не получает продукцию.
-          Выплаты возможны только после фактической продажи (B2B).
-        </div>
 
         <div class="hr"></div>
         <div class="badge badge-soft">Выплат доступно: ${eligibleCount}</div>
@@ -1016,6 +980,25 @@ async function router() {
   if (r1 === "signup") return pageSignUp();
   if (r1 === "dashboard") return pageDashboard();
   if (r1 === "admin") return pageAdmin();
+
+    if (r1 === "legal") {
+    return pageStatic("Правовая информация", `
+      <h3 style="margin-top:0">Юридические условия</h3>
+      <ul>
+        <li>Пользователь не владеет растениями и не получает продукцию.</li>
+        <li>Проект не является маркетплейсом cannabis и не является медицинским продуктом.</li>
+        <li>Доходность не гарантируется.</li>
+        <li>Выплаты возможны только после фактической B2B-продажи продукции.</li>
+        <li>Участие связано с коммерческим риском.</li>
+      </ul>
+
+      <h3>Примечание</h3>
+      <p class="muted">
+        Эта страница — единственное место с юридической информацией в интерфейсе.
+      </p>
+    `);
+  }
+
 
   if (r1 === "how") {
     return pageStatic("Как это работает", `

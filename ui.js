@@ -79,10 +79,6 @@ const UI = (() => {
                 <div class="badge badge-soft">Легально • Прозрачно • B2B</div>
                 <h1 class="h1" style="margin-top:10px">${escapeHtml(title)}</h1>
                 ${subtitle ? `<p class="lead">${escapeHtml(subtitle)}</p>` : ""}
-                <div class="notes">
-                  <div class="note"><strong>Важно:</strong> пользователь не владеет растениями и не получает продукцию.</div>
-                  <div class="note"><strong>Без обещаний:</strong> доходность не гарантируется. Выплаты возможны только после фактической продажи (B2B).</div>
-                </div>
               </div>
             </div>
           ` : `
